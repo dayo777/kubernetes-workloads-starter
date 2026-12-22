@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: net-probe
+  namespace: lab-workloads
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: net-probe
+  template:
+    metadata:
+      labels:
+        app: net-probe
+    spec:
+      containers:
+        - name: probe
+          image: nicolaka/netshoot:latest
+          command: ["sh", "-c", "sleep 3600"]
+          securityContext:
+            runAsNonRoot: false
+            capabilities:
+              add:
+                - NET_RAW

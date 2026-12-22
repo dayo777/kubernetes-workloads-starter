@@ -1,0 +1,17 @@
+apiVersion: kyverno.io/v1
+kind: PolicyException
+metadata:
+  name: probe-exception
+  namespace: kyverno
+spec:
+  exceptions:
+    - policyName: check-workload-baseline
+      ruleNames:
+        - "*"
+  match:
+    any:
+      - resources:
+          kinds:
+            - Deployment
+          namespaces:
+            - lab-workloads
